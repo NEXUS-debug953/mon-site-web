@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSHIMWANGA MULUMBA OBED | Étudiant - Développeur Web et Mobile</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-soft: #151515;
+      --card: #111111;
+      --text: #f7f2eb;
+      --muted: #b8a79a;
+      --accent: #ff8c1a;
+      --accent-2: #ff5a1f;
+      --border: rgba(255,140,26,0.2);
+      --title: #ff9f43;
+      --hero-card-bg: linear-gradient(145deg, rgba(255,140,26,0.16), rgba(255,90,31,0.12));
+    }
+
+    body.light-theme {
+      --bg: #fff7ef;
+      --bg-soft: #ffe9d6;
+      --card: #ffffff;
+      --text: #1f140d;
+      --muted: #7a5b3d;
+      --accent: #ff7a00;
+      --accent-2: #ff4d00;
+      --border: rgba(255,122,0,0.18);
+      --title: #d95b00;
+      --hero-card-bg: linear-gradient(145deg, rgba(255,122,0,0.14), rgba(255,77,0,0.1));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0f1f33;
+      --card: #13253f;
+      --text: #f5f7fb;
+      --muted: #a7b3c8;
+      --accent: #4cc9f0;
+      --accent-2: #7b61ff;
+      --border: rgba(255,255,255,0.1);
+      --title: #ffffff;
+      --hero-card-bg: linear-gradient(145deg, rgba(76,201,240,0.16), rgba(123,97,255,0.12));
+    }
+
+    body.light-theme {
+      --bg: #f5f8ff;
+      --bg-soft: #eef4ff;
+      --card: #ffffff;
+      --text: #10233f;
+      --muted: #5d6b84;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --border: rgba(15, 23, 42, 0.1);
+      --title: #10233f;
+      --hero-card-bg: linear-gradient(145deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.12));
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg), color-mix(in srgb, var(--bg) 70%, #101d32 30%) 60%, color-mix(in srgb, var(--bg) 80%, #101d32 20%));
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(7, 17, 31, 0.8);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .theme-toggle {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: white; }
+    .btn-secondary { border: 1px solid var(--border); background: rgba(255,255,255,0.04); }
+
+    .hero-card {
+      background: var(--hero-card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.4rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.8rem;
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 0;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.2);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-photo img:hover {
+      transform: scale(1.02);
+    }
+
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 1.5rem;
+    }
+
+    .image-modal.is-open {
+      display: flex;
+    }
+
+    .image-modal-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      position: relative;
+    }
+
+    .image-modal-content img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+
+    .image-modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .image-modal-close:hover {
+      background: rgba(255,255,255,0.24);
+    }
+
+    .hero-card h3 { margin-bottom: 0.3rem; }
+    .hero-card p { color: var(--muted); margin-bottom: 1rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      padding: 0.8rem;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat strong { display: block; font-size: 1.1rem; }
+
+    section {
+      padding: 2.2rem 0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: var(--title);
+    }
+
+    .section-title span { color: var(--accent); }
+
+    .about,
+    .projects,
+    .contact {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.5rem;
+    }
+
+    .about p,
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .experience-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .experience-item h3 {
+      margin-bottom: 0.5rem;
+      color: var(--title);
+    }
+
+    .experience-item span {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .experience-item p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+
+    .scroll-card {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+      will-change: transform, opacity;
+    }
+
+    .scroll-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .skill-icon {
+      width: 2.6rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .skill-icon svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      fill: currentColor;
+    }
+
+    .card h3 { margin: 0; font-size: 1.1rem; }
+    .card ul { list-style: none; color: var(--muted); padding-left: 0; }
+    .card li {
+      margin: 0.35rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+    }
+
+    .skill-badge {
+      min-width: 2rem;
+      min-height: 2rem;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      flex-shrink: 0;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 18px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    .skill-badge svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: currentColor;
+    }
+
+    .skill-html { background: #e44d26; color: #ffffff; }
+    .skill-css { background: #1572b6; color: #ffffff; }
+    .skill-js { background: #f7df1e; color: #000000; }
+    .skill-react { background: #61dafb; color: #0a0f19; }
+    .skill-tailwind { background: #38b2ac; color: #ffffff; }
+    .skill-flutter { background: linear-gradient(135deg, #02569b 0%, #18a0ff 100%); color: #ffffff; }
+    .skill-mobile { background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%); color: #ffffff; }
+    .skill-ux { background: linear-gradient(135deg, #7c3aed 0%, #f472b6 100%); color: #ffffff; }
+    .skill-node { background: linear-gradient(135deg, #3c873a 0%, #68d391 100%); color: #ffffff; }
+    .skill-php { background: linear-gradient(135deg, #777bb4 0%, #9670d3 100%); color: #ffffff; }
+    .skill-python { background: linear-gradient(135deg, #3776ab 0%, #306998 100%); color: #ffffff; }
+    .skill-git { background: linear-gradient(135deg, #f05032 0%, #fccb7d 100%); color: #ffffff; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-section {
+      padding-bottom: 3rem;
+    }
+
+    .contact-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-button {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      color: #ffffff;
+      font-weight: 700;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      background: #222222;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .contact-button.facebook {
+      background: #1877f2;
+      border-color: rgba(24, 119, 242, 0.35);
+    }
+
+    .contact-button.whatsapp {
+      background: #25d366;
+      border-color: rgba(37, 211, 102, 0.35);
+    }
+
+    .contact-button.call {
+      background: #0f172a;
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .contact-button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.08);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.24);
+    }
+
+    .contact-button svg {
+      width: 1.6rem;
+      height: 1.6rem;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    .contact-button span {
+      display: block;
+      text-align: left;
+    }
+
+    .contact-button .label {
+      font-size: 0.95rem;
+    }
+
+    .contact-button .subtext {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .project {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .project .preview {
+      height: 150px;
+      background: linear-gradient(120deg, rgba(76,201,240,0.25), rgba(123,97,255,0.25));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .project .content { padding: 1rem; }
+    .project p { color: var(--muted); margin: 0.4rem 0 0.8rem; }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(76,201,240,0.35);
+      background: rgba(76,201,240,0.12);
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .project-link:hover {
+      background: rgba(76,201,240,0.2);
+      transform: translateY(-1px);
+    }
+    .tag {
+      display: inline-block;
+      margin: 0.2rem 0.3rem 0.2rem 0;
+      padding: 0.3rem 0.6rem;
+      background: rgba(76,201,240,0.15);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .contact .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+    }
+/* Footer */
+    footer {
+      background: #010318;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #222;
+      color: #777;
+    }
+    .social-icons {
+      margin: 15px 0;
+    }
+    .social-icons a {
+      color: #888;
+      margin: 0 12px;
+      font-size: 1.5rem;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .social-icons a svg {
+      width: 1.2rem;
+      height: 1.2rem;
+      fill: currentColor;
+      display: block;
+    }
+    .social-icons a:hover {
+      color: #d4af37;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0a0a0a;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 1.5rem;
+        border-bottom: 1px solid #222;
+        transform: translateY(-150%);
+        transition: transform 0.4s ease-in-out;
+        z-index: 999;
+      }
+      .nav-links.active {
+        transform: translateY(0);
+      }
+.hamburger {
+      display: none;
+      width: 2.2rem;
+      height: 2.2rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      z-index: 11;
+    }
+
+    .hamburger span,
+    .hamburger span::before,
+    .hamburger span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+      transition: transform 0.3s ease, opacity 0.3s ease, top 0.3s ease;
+    }
+
+    .hamburger span {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .hamburger span::before {
+      top: -8px;
+    }
+
+    .hamburger span::after {
+      top: 8px;
+    }
+
+    .hamburger.active span {
+      transform: rotate(45deg);
+    }
+
+    .hamburger.active span::before {
+      top: 0;
+      transform: rotate(90deg);
+    }
+
+    .hamburger.active span::after {
+      top: 0;
+      opacity: 0;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.6rem 0 2.2rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .skills-grid, .projects-grid, .contact .grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 3rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: flex; }
+      .stats { grid-template-columns: 1fr; }
+      .contact-options { grid-template-columns: 1fr; }
+      .hero { padding: 2.2rem 0 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">INGENIEUR OBED MULUMBA</a>
+        <div class="nav-links">
+          <a href="#about">À propos</a>
+          <a href="#experience">Expérience</a>
+          <a href="#skills">Compétences</a>
+          <a href="#projects">Projets</a>
+        </div>
+        <button class="hamburger" aria-label="Ouvrir le menu"><span></span></button>
+        <button id="themeToggle" class="theme-toggle" aria-label="Changer le thème">☀️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div>
+        <h1>Ingenieur en informatique - developpeur web et mobile.</h1>
+        <p>
+          Je conçois des applications modernes, rapides et conviviales, en alliant créativité,
+          logique et performance pour offrir des expériences digitales utiles et élégantes.
+        </p>
+        <div class="actions">
+          <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+          <a href="#experience" class="btn btn-secondary">Voir mon CV</a>
+          <a href="#contact" class="btn btn-secondary">Me contacter</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>3+</strong><span>projets réalisés</span></div>
+          <div class="stat"><strong>100%</strong><span>motivation</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <div class="profile-photo">
+            <img id="profileImage" src="ops.jpg" alt="Photo de TSHIMWANGA MULUMBA OBED">
+          </div>
+        </div>
+        <h3>TSHIMWANGA MULUMBA OBED</h3>
+        <p>Ingénieu - développeur web et mobile</p>
+        <div class="social-links">
+          
+        </div>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+          <span class="tag">Flutter</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container" style="padding-top: 0.5rem;">
+      <div class="about">
+        <h2 class="section-title"><span>À propos</span> de moi</h2>
+        <p>
+          Je suis un étudiant (Ingénieur) en informatique curieux, rigoureux et passionné par la création d'applications
+          modernes. Mon objectif est de transformer des idées simples en produits numériques utiles,
+          esthétiques et accessibles.
+        </p>
+        <p>
+          Je travaille autant sur le développement web que sur les applications mobiles, avec un intérêt particulier
+          pour l'expérience utilisateur, la qualité du code et l'optimisation des performances.
+        </p>
+      </div>
+    </section>
+
+    <section id="experience" class="container">
+      <div class="about">
+        <h2 class="section-title"><span>Expérience</span> professionnelle</h2>
+        <div class="experience-grid">
+          <div class="experience-item">
+            <h3>Développeur web freelance</h3>
+            <span>2024 - présent</span>
+            <p>Création de sites vitrines et e-commerce réactifs, optimisation SEO et performance, intégration de CMS simples.</p>
+          </div>
+          <div class="experience-item">
+            <h3>Projet étudiant - Application mobile</h3>
+            <span>2023</span>
+            <p>Développement d'une application Flutter pour la gestion de tâches avec notifications et synchronisation cloud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="container">
+      <h2 class="section-title"><span>Compétences</span></h2>
+      <div class="skills-grid">
+        <div class="card">
+          <div class="skill-card-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5.75A1.75 1.75 0 0 1 5.75 4h12.5A1.75 1.75 0 0 1 20 5.75v12.5A1.75 1.75 0 0 1 18.25 20H5.75A1.75 1.75 0 0 1 4 18.25V5.75Zm2 1.5v10h12v-10H6Zm2.5 2h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1 0-1.5Zm0 3.5h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1 0-1.5Zm0 3.5h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z"/></svg>
+            </span>
+            <h3>Développement web</h3>
+          </div>
+          <ul>
+            <li><span class="skill-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 3h17l-1.5 16.5L12 21l-7-1.5L3.5 3zm13.4 5.5h-2.8l-.2 2.7h3l-.5-2.7zm-6.5 0H7.6l.5 2.7h1.8l.1-2.7zm-1.3 7.7l.5 1.7 1.7.5 1.7-.5.5-1.7h-4.4z"/></svg></span>HTML5</li>
+            <li><span class="skill-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm14 14V6H6v12h12zM8.5 8.8h7v1.2h-7V8.8zm0 3.4h7v1.3h-7v-1.3zm0 3.4H14v1.3H8.5v-1.3z"/></svg></span>CSS3</li>
+            <li><span class="skill-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3h11l-1 17.1L12 21l-4.5-.9L6.5 3zm7.9 12.4 1.5-.5.2 1.1c-.4.2-.8.4-1.2.4-.5 0-.9-.1-1.2-.5-.2-.3-.4-.7-.4-1.2h1.6c.1.3.1.7.5.9zm-6.5-1.7-.3-1.1 1.5.5.3 1.1c.1.4.1.6.2.8.2.5.5.8 1 1 .4.2.9.3 1.4.3 1 0 1.7-.4 2.1-.9.3-.4.4-.9.4-1.6 0-.5-.1-1-.4-1.4-.2-.3-.6-.6-1.1-.8l-.8-.3c-.5-.2-.8-.4-.8-.7 0-.3.2-.5.5-.5.3 0 .5.1.8.4l.8.6.9-1.1-.8-.6c-.6-.4-1.2-.6-1.9-.6-.9 0-1.6.3-2.1.8-.6.5-.9 1.3-.9 2.4 0 .8.2 1.5.7 2.1.4.6 1.1 1 2 1.2.4.1.7.1 1.1.1.5 0 .9-.1 1.3-.2v-.9h-1.1c-.2 0-.6 0-.7-.1-.3-.1-.5-.2-.6-.4z"/></svg></span>JavaScript</li>
+            <li><span class="skill-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5h6v1.5H9V5zm-1 2h8v1.5H8V7zm1 2h6v1.5H9V9zm-2 2h10v1.5H7V11zm1 2h8v1.5H8V13zm-2 2h10v1.5H6V15z"/></svg></span>React</li>
+            <li><span class="skill-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v10l-7 4-7-4V7l7-4zm0 1.7L6.1 7.5v9l5.9 3.3 5.9-3.3v-9L12 4.7zM11 8h2v6h-2V8zm0 7.5h2V18h-2v-2.5z"/></svg></span>Tailwind</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="skill-card-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm-4 18.25a.75.75 0 0 1-1.5 0V20h1.5v.25Zm4-2.5H8V4h8v13.75Z"/></svg>
+            </span>
+            <h3>Développement mobile</h3>
+          </div>
+          <ul>
+            <li><span class="skill-badge skill-flutter" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4l7 4 7-4-7 12-7-12z"/></svg></span>Flutter</li>
+            <li><span class="skill-badge skill-mobile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v16h10V4H7zm4 14h2v1h-2v-1z"/></svg></span>Interfaces modernes</li>
+            <li><span class="skill-badge skill-ux" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5s-5-2.2-5-5a5 5 0 0 1 5-5zm-7 18v-2c0-2.2 3.6-4 7-4s7 1.8 7 4v2H5z"/></svg></span>Expérience utilisateur</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="skill-card-header">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.4 12.9a7.95 7.95 0 0 0 0-1.8l2.1-1.6a.5.5 0 0 0 .12-.63l-2-3.5a.5.5 0 0 0-.6-.22l-2.5 1a7.96 7.96 0 0 0-1.5-.9l-.4-2.7A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.43l-.4 2.7a8 8 0 0 0-1.5.9l-2.5-1a.5.5 0 0 0-.6.22l-2 3.5a.5.5 0 0 0 .12.63l2.1 1.6c-.05.3-.08.62-.08.94s.03.64.08.94L2.9 14.5a.5.5 0 0 0-.12.63l2 3.5c.13.22.4.31.6.22l2.5-1c.46.36.96.66 1.5.9l.4 2.7a.5.5 0 0 0 .5.43h4a.5.5 0 0 0 .5-.43l.4-2.7c.53-.24 1.04-.54 1.5-.9l2.5 1c.22.09.47 0 .6-.22l2-3.5a.5.5 0 0 0-.12-.63l-2.1-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+            </span>
+            <h3>Outils & backend</h3>
+          </div>
+          <ul>
+            <li><span class="skill-badge skill-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v4H4V6zm0 7h10v4H4v-4z"/></svg></span>Node.js, Express</li>
+            <li><span class="skill-badge skill-php" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm3.5 4h9v1.5h-9V8zm0 3.5h9V13h-9v-1.5zm0 3.5h6v1.5h-6V15z"/></svg></span>PHP, Python, bases de données</li>
+            <li><span class="skill-badge skill-git" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v3H3V6zm0 5.5h18v3H3v-3zm0 5.5h18v3H3v-3z"/></svg></span>Git, GitHub, VS Code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <h2 class="section-title"><span>Projets</span> récents</h2>
+      <div class="projects-grid">
+        <article class="project">
+          <div class="preview">Shop</div>
+          <div class="content">
+            <h3>Site e-commerce</h3>
+            <p>Plateforme moderne avec panier, produits et interface responsive.</p>
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+            <div class="project-links">
+              <a href="#" class="project-link">Lien du projet</a>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="preview">App</div>
+          <div class="content">
+            <h3>Application mobile</h3>
+            <p>Application Flutter dédiée à la gestion simple des tâches et du quotidien.</p>
+            <span class="tag">Flutter</span><span class="tag">UI/UX</span>
+            <div class="project-links">
+              <a href="#" class="project-link">Lien du projet</a>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="preview">API</div>
+          <div class="content">
+            <h3>API de gestion</h3>
+            <p>Backend performant pour la gestion d’utilisateurs et de données.</p>
+            <span class="tag">Node.js</span><span class="tag">Express</span>
+            <div class="project-links">
+              <a href="#" class="project-link">Lien du projet</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container contact-section">
+      <div class="contact">
+        <h2 class="section-title"><span>Contact</span></h2>
+        <p>Vous souhaitez collaborer, discuter d’un projet ou simplement échanger ? Choisissez votre moyen de contact :</p>
+        <div class="contact-options">
+          <a href="https://www.facebook.com/profile.php?id=6159752630215" target="_blank" rel="noopener noreferrer" class="contact-button facebook" aria-label="Contacter sur Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 22v-9h3l.4-3h-3.4V3.9c0-.9.2-1.5 1.5-1.5h1.6V.1C17.3.1 16.2 0 15 0c-2.4 0-4 1.5-4 4.2V10H7.8v3h3.2v9h2.5Z"/></svg>
+            <span>
+              <span class="label">Facebook</span>
+              <span class="subtext">Envoyez-moi un message</span>
+            </span>
+          </a>
+          <a href="https://www.instagram.com/ingenieur obed mulumba?igsh=eGZ1a29zcDRta3Vm" target="_blank" rel="noopener noreferrer" class="contact-button" aria-label="Contacter sur Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.9.3 2.4.5.6.2 1.1.6 1.6 1.1.5.5.9 1 1.1 1.6.2.5.4 1.2.5 2.4.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.9-.5 2.4-.2.6-.6 1.1-1.1 1.6-.5.5-1 1-1.6 1.1-.5.2-1.2.4-2.4.5-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.6-1.6-1.1-.5-.5-1-1-1.1-1.6-.2-.5-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.9.5-2.4.2-.6.6-1.1 1.1-1.6.5-.5 1-1 1.6-1.1.5-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2Zm0 1.6c-3.1 0-3.5 0-4.7.1-.9.1-1.4.2-1.8.4-.4.2-.6.4-.9.7-.3.3-.5.6-.7.9-.2.4-.3.9-.4 1.8-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1.9.2 1.4.4 1.8.2.4.4.6.7.9.3.3.6.5.9.7.4.2.9.3 1.8.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c.9-.1 1.4-.2 1.8-.4.4-.2.6-.4.9-.7.3-.3.5-.6.7-.9.2-.4.3-.9.4-1.8.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-.9-.2-1.4-.4-1.8-.2-.4-.4-.6-.7-.9-.3-.3-.6-.5-.9-.7-.4-.2-.9-.3-1.8-.4-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 1.6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.2-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+            <span>
+              <span class="label">Instagram</span>
+              <span class="subtext">Voir mon profil</span>
+            </span>
+          </a>
+          <a href="https://x.com/TSHIMWANGAeddq" target="_blank" rel="noopener noreferrer" class="contact-button" aria-label="Contacter sur Twitter">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.46 6c-.77.34-1.6.57-2.46.67a4.28 4.28 0 0 0 1.88-2.37 8.54 8.54 0 0 1-2.71 1.04 4.26 4.26 0 0 0-7.27 3.88A12.08 12.08 0 0 1 3.16 4.5a4.26 4.26 0 0 0 1.32 5.69 4.23 4.23 0 0 1-1.93-.54v.05a4.26 4.26 0 0 0 3.42 4.18 4.28 4.28 0 0 1-1.92.07 4.26 4.26 0 0 0 3.98 2.96A8.54 8.54 0 0 1 2 19.54 12.06 12.06 0 0 0 8.29 21c7.55 0 11.68-6.26 11.68-11.68 0-.18 0-.35-.01-.53A8.35 8.35 0 0 0 22.46 6Z"/></svg>
+            <span>
+              <span class="label">Twitter</span>
+              <span class="subtext">Suivre mes actualités</span>
+            </span>
+          </a>
+          <a href="https://wa.me/243830070627" target="_blank" rel="noopener noreferrer" class="contact-button whatsapp" aria-label="Contacter sur WhatsApp">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.5 3.2A10.5 10.5 0 0 0 2.4 13.4a10.4 10.4 0 0 0 1.4 5.1L1.3 22l3.7-1.4a10.5 10.5 0 0 0 5 1.3h.1a10.5 10.5 0 0 0 10.4-10.5c0-2.8-1.1-5.4-3.1-7.4Zm-7.4 16.1h-.1a8.7 8.7 0 0 1-4.4-1.2l-.3-.2-2.2.8.8-2.1-.2-.3a8.7 8.7 0 1 1 6.4 3.9Zm4.8-6.5c-.3-.1-1.5-.7-1.7-.8-.2-.1-.3-.1-.4.1-.2.2-.6.8-.8 1-.1.2-.2.2-.4.1-.3-.1-1.1-.4-2.2-1.3a8.1 8.1 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.5.1-.1.2-.2.3-.3.1-.1.2-.2.2-.3.1-.1 0-.2 0-.3 0-.1-.4-1-.6-1.4-.1-.3-.3-.3-.4-.3h-.4c-.1 0-.3 0-.4.2-.1.2-.5.5-.5 1.2s.5 1.4.6 1.5c.1.2 1 1.6 2.4 2.2.3.1.6.2.8.3.3.1.6.1.8-.1.2-.2.8-.9.9-1.2.1-.3.1-.5 0-.7Z"/></svg>
+            <span>
+              <span class="label">WhatsApp</span>
+              <span class="subtext">Contact rapide par message</span>
+            </span>
+          </a>
+          <a href="tel:+243830070627" class="contact-button call" aria-label="Appeler">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.5.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.2a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.5a1 1 0 0 1-.2 1l-2.2 2.3Z"/></svg>
+            <span>
+              <span class="label">Appel</span>
+              <span class="subtext">Appeler directement</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="image-modal" id="imageModal" aria-hidden="true">
+    <div class="image-modal-content">
+      <button class="image-modal-close" id="imageModalClose" aria-label="Fermer l'aperçu">×</button>
+      <img id="imageModalImg" src="" alt="Photo agrandie de TSHIMWANGA MULUMBA OBED" />
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-details">
+      <div class="social-icons">
+        <a href="https://www.facebook.com/profile.php?id=6159752630215" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 22v-9h3l.4-3h-3.4V3.9c0-.9.2-1.5 1.5-1.5h1.6V.1C17.3.1 16.2 0 15 0c-2.4 0-4 1.5-4 4.2V10H7.8v3h3.2v9h2.5Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/ingenieur obed mulumba?igsh=eGZ1a29zcDRta3Vm" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.9.3 2.4.5.6.2 1.1.6 1.6 1.1.5.5.9 1 1.1 1.6.2.5.4 1.2.5 2.4.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.9-.5 2.4-.2.6-.6 1.1-1.1 1.6-.5.5-1 1-1.6 1.1-.5.2-1.2.4-2.4.5-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.9-.3-2.4-.5-.6-.2-1.1-.6-1.6-1.1-.5-.5-1-1-1.1-1.6-.2-.5-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.9.5-2.4.2-.6.6-1.1 1.1-1.6.5-.5 1-1 1.6-1.1.5-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2Zm0 1.6c-3.1 0-3.5 0-4.7.1-.9.1-1.4.2-1.8.4-.4.2-.6.4-.9.7-.3.3-.5.6-.7.9-.2.4-.3.9-.4 1.8-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1.9.2 1.4.4 1.8.2.4.4.6.7.9.3.3.6.5.9.7.4.2.9.3 1.8.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c.9-.1 1.4-.2 1.8-.4.4-.2.6-.4.9-.7.3-.3.5-.6.7-.9.2-.4.3-.9.4-1.8.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-.9-.2-1.4-.4-1.8-.2-.4-.4-.6-.7-.9-.3-.3-.6-.5-.9-.7-.4-.2-.9-.3-1.8-.4-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a5.1 5.1 0 1 1 0 10.2 5.1 5.1 0 0 1 0-10.2Zm0 1.6a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.2-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+        </a>
+        <a href="https://x.com/TSHIMWANGAeddq" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.46 6c-.77.34-1.6.57-2.46.67a4.28 4.28 0 0 0 1.88-2.37 8.54 8.54 0 0 1-2.71 1.04 4.26 4.26 0 0 0-7.27 3.88A12.08 12.08 0 0 1 3.16 4.5a4.26 4.26 0 0 0 1.32 5.69 4.23 4.23 0 0 1-1.93-.54v.05a4.26 4.26 0 0 0 3.42 4.18 4.28 4.28 0 0 1-1.92.07 4.26 4.26 0 0 0 3.98 2.96A8.54 8.54 0 0 1 2 19.54 12.06 12.06 0 0 0 8.29 21c7.55 0 11.68-6.26 11.68-11.68 0-.18 0-.35-.01-.53A8.35 8.35 0 0 0 22.46 6Z"/></svg>
+        </a>
+        <a href="mailto:obedmulumba391@email.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5.3-8-5.3V6l8 5.3L20 6v2.2Z"/></svg>
+        </a>
+        <a href="tel:+243830070627" aria-label="Appel">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.5.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.2a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.5a1 1 0 0 1-.2 1l-2.2 2.3Z"/></svg>
+        </a>
+      </div>
+      <p>&copy; 2026 INGENIEUR OBED MULUMBA. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('portfolio-theme');
+
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-theme');
+      themeToggle.textContent = '🌙';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark');
+      themeToggle.textContent = isLight ? '🌙' : '☀️';
+    });
+
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active');
+      });
+
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+          hamburger.classList.remove('active');
+        });
+      });
+    }
+
+    const animatedElements = document.querySelectorAll('.card, .project, .contact-item, .hero-card, .stat');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('scroll-card', 'is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    animatedElements.forEach((element) => {
+      observer.observe(element);
+    });
+
+    const profileImage = document.getElementById('profileImage');
+    const imageModal = document.getElementById('imageModal');
+    const imageModalImg = document.getElementById('imageModalImg');
+    const imageModalClose = document.getElementById('imageModalClose');
+
+    if (profileImage && imageModal && imageModalImg && imageModalClose) {
+      const imageSrc = profileImage.src || profileImage.getAttribute('src');
+      imageModalImg.src = imageSrc;
+
+      profileImage.addEventListener('click', () => {
+        if (!imageSrc) return;
+        imageModal.classList.add('is-open');
+        imageModal.setAttribute('aria-hidden', 'false');
+      });
+
+      const closeModal = () => {
+        imageModal.classList.remove('is-open');
+        imageModal.setAttribute('aria-hidden', 'true');
+      };
+
+      imageModalClose.addEventListener('click', closeModal);
+      imageModal.addEventListener('click', (event) => {
+        if (event.target === imageModal) closeModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && imageModal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
